@@ -23,3 +23,7 @@ _Comentário:_ O exemplo do Natal mostra bem o atraso de percepção como filtro
 _Resposta (Marcos, 16/12/2026):_ A vazão do ralo pode ser menor que a vazão da torneira, entupindo o estoque e perdendo dinheiro no tempo com alto armazenamento.
 
 _Comentário:_ A resposta descreve o desequilíbrio de fluxos (estoque acumulando com custo de armazenagem), ainda sem nomear o atraso. Falta identificar quanto tempo leva para perceber o acúmulo, para decidir reduzir as compras e para os pedidos já feitos pararem de chegar.
+
+_Complemento (Marcos, 16/12/2026):_ O atraso influencia o tempo de reposição do estoque, e deve entrar no cálculo incluindo sazonalidade e questões como estragar o estoque, tempo de reposição e logística. No caso de alimentos isso se torna mais prejudicial.
+
+_Comentário:_ A perda por deterioração é um segundo fluxo de saída, proporcional ao tamanho do estoque, como o vazamento do termostato. Num estoque perecível, o excesso causado pelos atrasos deixa de ser só custo de armazenagem e vira perda. Ideia para o exercício: acrescentar à planilha uma coluna de perdas (estoque × taxa de perda) e ver como a oscilação muda.
