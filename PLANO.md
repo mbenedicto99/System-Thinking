@@ -21,3 +21,7 @@ Na primeira semana se escolhe um **sistema âncora**: um sistema real, bem conhe
 Os títulos traduzem os do original em inglês e podem variar um pouco na edição brasileira (Sextante, 2022).
 
 Diagramas: de preferência em Mermaid dentro dos arquivos .md, que o GitHub desenha direto na página. Desenhos à mão entram como imagem na pasta `diagramas/` de cada etapa.
+
+## Formato das aulas
+
+Cada etapa recebe duas peças, que se complementam. A primeira é uma aula guiada em texto, salva em `aula.md` na pasta da etapa. A segunda é uma página visual e interativa, com diagramas e simulações que se pode manipular, publicada como página no Claude e com o código guardado em `visual/index.html`. As perguntas de reflexão e o exercício aparecem nas duas, e a página traz um formulário com botão de copiar as respostas. A cada aula nova o repositório é atualizado com esse material e com o progresso no [README](README.md).

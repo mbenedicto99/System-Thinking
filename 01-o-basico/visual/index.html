@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estoques, fluxos e laços</title>
+<meta name="claude:search" content="Página de estudo visual do capítulo 1 de Pensando em Sistemas, de Donella Meadows. Uma banheira interativa mostra estoque, fluxo de entrada e de saída, e simulações mostram um laço de equilíbrio (café esfriando) e um laço de reforço (juros compostos). Termina com perguntas de reflexão e um exercício para mapear um sistema do dia a dia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1520);--ink:light-dark(#0f1e2e,#e4edf5);--muted:light-dark(#4a5b6c,#a3b5c6);
+--deep:light-dark(#0b4a86,#072845);--pale:light-dark(#e8f4fb,#10243a);--line:light-dark(#c9dbe8,#24405c);
+--water:#4cc3e6;--accent:#ff6b4a;--bal:light-dark(#0b6fb8,#5fb8f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
+h3{font-size:21px;font-weight:600;margin-top:1.2em}
+p{max-width:68ch;margin:0 0 1em}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#fff}
+.hero p{color:#d8e9f7}
+.hero-grid{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+.tub svg{width:100%;height:auto;display:block}
+.ctrl{display:grid;gap:14px;margin:18px 0}
+.ctrl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-weight:500}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;accent-color:var(--water);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:hover{background:rgba(127,127,127,.15)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.on{background:#fff;color:var(--deep);border-color:#fff}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 20px;margin-top:6px}
+.read b{display:block;font:600 30px/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.read span{font-size:14px;color:#bcd6ec}
+.msg{font-size:17px;font-weight:500;min-height:2.8em;margin:12px 0 0;color:#fff}
+.msg em{font-style:normal;color:var(--water)}
+.chartbox{margin-top:clamp(18px,3vw,32px)}
+.chartbox svg{width:100%;height:220px;display:block}
+.cap{font-size:14px;color:var(--muted);margin:6px 0 0}
+.hero .cap{color:#bcd6ec}
+nav.scroll{display:flex;gap:6px 22px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:500}
+nav a{color:var(--ink);text-decoration:none;padding:8px 0}
+nav a:hover{color:var(--bal);text-decoration:underline}
+.two{display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.pale{background:var(--pale)}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.bars{display:grid;gap:18px;margin-top:8px}
+.bar h4{margin:0 0 6px;font:600 18px Outfit,sans-serif}
+.bar small{display:block;color:var(--muted);font-size:14px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:10px;font-size:14px;margin:4px 0}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.fill{height:100%;border-radius:7px}
+.fill.v{background:var(--muted)}.fill.i{background:var(--accent)}
+.steps{display:grid;gap:22px;margin-top:10px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.step i{font:700 22px/44px Outfit,sans-serif;font-style:normal;width:44px;height:44px;text-align:center;border-radius:50%;background:var(--deep);color:#fff}
+.step p{margin:0}.step strong{display:block;font:600 18px/1.3 Outfit,sans-serif;margin-bottom:2px}
+.sim .ctrl label{max-width:420px}
+.sim input[type=range]{accent-color:var(--bal)}
+.sim svg.c{width:100%;height:240px;display:block;color:var(--ink)}
+.big{font:700 clamp(36px,5vw,52px)/1 Outfit,sans-serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin:10px 0 4px}
+.figs div span{display:block;font-size:14px;color:var(--muted)}
+.q p{font-size:17px}
+.q strong{font-family:Outfit,sans-serif;font-weight:600}
+form{display:grid;gap:16px;margin-top:8px}
+form label{display:grid;gap:6px;font-weight:600}
+form label span{font-weight:400;color:var(--muted);font-size:14px}
+textarea{font:16px/1.5 Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:72px;resize:vertical}
+.foot{background:var(--deep);color:#d8e9f7;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>O estoque só muda pelos fluxos</h1>
+   <p>Capítulo 1 de <em>Pensando em Sistemas</em>, de Donella Meadows. Mexa na torneira e no ralo e observe: o nível da banheira guarda a história do que entrou e do que saiu.</p>
+   <div class="ctrl">
+    <label for="fin">Torneira (fluxo de entrada)<output id="oin">6 L/min</output><input type="range" id="fin" min="0" max="10" step="0.5" value="6"></label>
+    <label for="fout">Ralo (fluxo de saída)<output id="oout">4 L/min</output><input type="range" id="fout" min="0" max="10" step="0.5" value="4"></label>
+   </div>
+   <div class="btns" role="group" aria-label="Situações prontas">
+    <button type="button" data-p="6,4">Enchendo</button>
+    <button type="button" data-p="5,5">Equilíbrio dinâmico</button>
+    <button type="button" data-p="2,7">Esvaziando</button>
+    <button type="button" id="pause">Pausar</button>
+    <button type="button" id="reset">Reiniciar</button>
+   </div>
+   <p class="msg" id="msg" aria-live="polite"></p>
+  </div>
+  <div class="tub">
+   <svg viewBox="0 0 420 320" role="img" aria-label="Banheira com torneira enchendo e ralo esvaziando; o nível da água é o estoque">
+    <defs>
+     <clipPath id="tubclip"><path d="M60 120 L72 250 Q76 268 96 268 L324 268 Q344 268 348 250 L360 120 Z"/></clipPath>
+     <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8ef"/><stop offset="1" stop-color="#2a9fd0"/></linearGradient>
+     <linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f8fb"/><stop offset="1" stop-color="#c6d6e3"/></linearGradient>
+    </defs>
+    <ellipse cx="210" cy="300" rx="170" ry="10" fill="#000" opacity=".18"/>
+    <rect x="20" y="22" width="100" height="14" rx="7" fill="#b9c7d3"/>
+    <rect x="104" y="22" width="22" height="34" rx="6" fill="#dfe7ee"/>
+    <rect x="58" y="10" width="26" height="12" rx="4" fill="#dfe7ee"/>
+    <rect id="instream" x="109" y="56" width="10" height="150" fill="#7fd8ef" opacity=".9"/>
+    <path d="M60 120 L72 250 Q76 268 96 268 L324 268 Q344 268 348 250 L360 120 Z" fill="url(#tg)"/>
+    <g clip-path="url(#tubclip)">
+     <rect id="water" x="50" y="200" width="320" height="80" fill="url(#wg)"/>
+     <rect id="surf" x="50" y="200" width="320" height="3" fill="#c9f1fb"/>
+    </g>
+    <path d="M60 120 L72 250 Q76 268 96 268 L324 268 Q344 268 348 250 L360 120" fill="none" stroke="#fff" stroke-width="4"/>
+    <rect x="52" y="114" width="316" height="10" rx="5" fill="#fff"/>
+    <rect x="290" y="268" width="20" height="14" fill="#9fb2c2"/>
+    <rect id="outstream" x="294" y="282" width="12" height="30" fill="#7fd8ef" opacity=".9"/>
+    <text x="134" y="40" fill="#fff" font-size="14" font-family="Inter,sans-serif">torneira · entrada</text>
+    <text x="318" y="304" fill="#fff" font-size="14" font-family="Inter,sans-serif">ralo · saída</text>
+    <text id="stocklabel" x="210" y="240" fill="#063355" font-size="18" font-weight="600" text-anchor="middle" font-family="Outfit,sans-serif">estoque: 50 L</text>
+   </svg>
+   <div class="read">
+    <div><b id="rs">50,0 L</b><span>estoque agora</span></div>
+    <div><b id="rd">+2 L/min</b><span>entrada menos saída</span></div>
+    <div><b id="rt">0 min</b><span>tempo simulado</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap chartbox">
+  <svg id="hchart" role="img" aria-label="Gráfico do estoque da banheira ao longo do tempo"></svg>
+  <p class="cap">Nível da banheira nos últimos 120 minutos simulados. A curva sobe quando a entrada supera a saída e fica plana quando os dois fluxos se igualam, mesmo com água correndo.</p>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+ <a href="#sistema">O que é um sistema</a><a href="#estoques">Estoques e fluxos</a><a href="#equilibrio">Laço de equilíbrio</a><a href="#reforco">Laço de reforço</a><a href="#praticar">Praticar</a>
+</nav>
+
+<section class="band" id="sistema">
+ <div class="wrap two">
+  <div>
+   <h2>O que menos se vê é o que mais pesa</h2>
+   <p>Para Meadows, um sistema é um conjunto de elementos interconectados, organizados de forma coerente para cumprir uma função ou propósito. Pense num time de futebol. Os jogadores, a bola e o campo são os elementos. As regras, os passes e a comunicação entre eles são as interconexões. Vencer, divertir-se ou faturar é o propósito.</p>
+   <p>Troque todos os jogadores e o time continua reconhecível. Mude as regras, ou faça o objetivo passar de vencer para perder, e você tem outro sistema. O propósito se descobre observando o comportamento ao longo do tempo, e não lendo o que está escrito na missão.</p>
+  </div>
+  <div class="bars" id="bars"></div>
+ </div>
+</section>
+
+<section class="band pale" id="estoques">
+ <div class="wrap">
+  <h2>Estoque é a memória dos fluxos</h2>
+  <p>Estoque é tudo o que se acumula e pode ser medido num instante: água, dinheiro, confiança, conhecimento, estresse. Fluxo é a taxa com que ele muda, por unidade de tempo. Meadows desenha assim:</p>
+  <figure>
+   <svg viewBox="0 0 680 150" role="img" aria-label="Diagrama de estoque e fluxo: nuvem, válvula de entrada, caixa do estoque, válvula de saída, nuvem">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="2">
+     <path d="M30 70 a14 14 0 0 1 22-16 a16 16 0 0 1 30 4 a13 13 0 0 1 4 26 h-52 a12 12 0 0 1 -4-14z"/>
+     <path d="M594 70 a14 14 0 0 1 22-16 a16 16 0 0 1 30 4 a13 13 0 0 1 4 26 h-52 a12 12 0 0 1 -4-14z"/>
+     <line x1="88" y1="68" x2="250" y2="68" stroke-width="6" stroke="var(--water)"/>
+     <line x1="430" y1="68" x2="590" y2="68" stroke-width="6" stroke="var(--water)"/>
+     <path d="M244 60 l10 8 -10 8" stroke="var(--water)" stroke-width="5"/>
+     <path d="M584 60 l10 8 -10 8" stroke="var(--water)" stroke-width="5"/>
+    </g>
+    <path d="M150 50 L170 68 L150 86 Z M190 50 L170 68 L190 86 Z" fill="var(--accent)"/>
+    <path d="M490 50 L510 68 L490 86 Z M530 50 L510 68 L530 86 Z" fill="var(--accent)"/>
+    <rect x="258" y="30" width="166" height="76" rx="6" fill="var(--deep)"/>
+    <text x="341" y="74" text-anchor="middle" fill="#fff" font-size="20" font-weight="600" font-family="Outfit,sans-serif">Estoque</text>
+    <g fill="currentColor" font-size="14" font-family="Inter,sans-serif" text-anchor="middle">
+     <text x="170" y="112">fluxo de entrada</text><text x="510" y="112">fluxo de saída</text>
+     <text x="56" y="112">fonte</text><text x="624" y="112">sumidouro</text>
+     <text x="341" y="132">o que se acumula</text>
+    </g>
+   </svg>
+   <figcaption>As nuvens marcam onde o sistema que estamos olhando começa e termina. As válvulas são os fluxos, aquilo que pode ser regulado.</figcaption>
+  </figure>
+  <h3>Três ideias para guardar</h3>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band" id="equilibrio">
+ <div class="wrap two">
+  <div>
+   <h2>O laço de equilíbrio persegue uma meta</h2>
+   <p>Um laço de realimentação existe quando o nível de um estoque influencia os próprios fluxos que o alteram. No laço de equilíbrio, essa influência empurra o estoque de volta para um alvo. A xícara de café que esfria é o exemplo do livro: quanto maior a diferença em relação ao ambiente, mais rápido ela perde calor, e o processo desacelera conforme se aproxima da meta.</p>
+   <figure>
+    <svg viewBox="0 0 360 300" role="img" aria-label="Laço de equilíbrio: temperatura do café aumenta a diferença para o ambiente, que aumenta a perda de calor, que reduz a temperatura do café">
+     <defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--bal)"/></marker></defs>
+     <g fill="none" stroke="var(--bal)" stroke-width="2.5" marker-end="url(#ab)">
+      <path d="M219.4 52.7 A105 105 0 0 1 284 164.6"/>
+      <path d="M244.7 232.7 A105 105 0 0 1 115.3 232.7"/>
+      <path d="M76 164.6 A105 105 0 0 1 140.6 52.7"/>
+     </g>
+     <g font-family="Outfit,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="var(--bal)">
+      <text x="291" y="94">+</text><text x="180" y="286">+</text><text x="69" y="94" fill="var(--accent)">−</text>
+     </g>
+     <circle cx="180" cy="150" r="30" fill="var(--bal)"/>
+     <text x="180" y="159" text-anchor="middle" fill="#fff" font-size="26" font-weight="700" font-family="Outfit,sans-serif">B</text>
+     <g fill="currentColor" font-size="14" font-weight="600" font-family="Inter,sans-serif" text-anchor="middle">
+      <text x="180" y="40">temperatura do café</text>
+      <text x="292" y="200">diferença</text><text x="292" y="217">para o ambiente</text>
+      <text x="72" y="210">perda de calor</text>
+     </g>
+    </svg>
+    <figcaption>Leia em voz alta: mais temperatura, mais diferença; mais diferença, mais perda; mais perda, menos temperatura. Um sinal negativo no caminho fecha um laço de equilíbrio (B, de <em>balancing</em>).</figcaption>
+   </figure>
+  </div>
+  <div class="sim">
+   <h3>Café quente e suco gelado na mesma sala</h3>
+   <div class="ctrl"><label for="room">Temperatura da sala (a meta)<output id="oroom">22 °C</output><input type="range" id="room" min="5" max="35" step="1" value="22"></label></div>
+   <svg class="c" id="cchart" role="img" aria-label="Duas curvas convergindo para a temperatura da sala"></svg>
+   <p class="cap">Simulação simples: a cada minuto cada bebida perde ou ganha 8% da diferença para a sala. As duas curvas chegam ao mesmo alvo por lados opostos, cada vez mais devagar.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band pale" id="reforco">
+ <div class="wrap two">
+  <div>
+   <h2>O laço de reforço amplifica o que já acontece</h2>
+   <p>Aqui o estoque alimenta o próprio crescimento. Dinheiro aplicado rende juros, os juros viram saldo, e o saldo maior rende mais juros. O mesmo vale para uma população que gera nascimentos ou para uma reputação que atrai oportunidades. Para baixo também funciona: são os círculos viciosos.</p>
+   <figure>
+    <svg viewBox="0 0 360 300" role="img" aria-label="Laço de reforço: saldo aumenta juros recebidos, que aumentam o saldo">
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+     <g fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar)">
+      <path d="M219.4 52.7 A105 105 0 0 1 219.4 247.3"/>
+      <path d="M140.6 247.3 A105 105 0 0 1 140.6 52.7"/>
+     </g>
+     <g font-family="Outfit,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">
+      <text x="306" y="157">+</text><text x="54" y="157">+</text>
+     </g>
+     <circle cx="180" cy="150" r="30" fill="var(--accent)"/>
+     <text x="180" y="159" text-anchor="middle" fill="#fff" font-size="26" font-weight="700" font-family="Outfit,sans-serif">R</text>
+     <g fill="currentColor" font-size="14" font-weight="600" font-family="Inter,sans-serif" text-anchor="middle">
+      <text x="180" y="40">saldo aplicado</text><text x="180" y="272">juros recebidos</text>
+     </g>
+    </svg>
+    <figcaption>Só sinais positivos (ou um número par de negativos) fecham um laço de reforço (R, de <em>reinforcing</em>).</figcaption>
+   </figure>
+  </div>
+  <div class="sim">
+   <h3>A regra dos 70</h3>
+   <p>Meadows dá um atalho: algo que cresce a uma taxa constante dobra em cerca de 70 dividido pela taxa percentual.</p>
+   <div class="ctrl"><label for="rate">Taxa de crescimento ao ano<output id="orate">7%</output><input type="range" id="rate" min="1" max="15" step="0.5" value="7"></label></div>
+   <div class="figs">
+    <div><b class="big" id="d70">10,0</b><span>anos para dobrar pela regra dos 70</span></div>
+    <div><b class="big" id="dex" style="color:var(--bal)">10,2</b><span>anos pelo cálculo exato</span></div>
+   </div>
+   <svg class="c" id="rchart" role="img" aria-label="Crescimento exponencial de um saldo de mil reais ao longo de 30 anos"></svg>
+   <p class="cap">R$ 1.000 aplicados por 30 anos, sem novos depósitos. Os pontos marcam cada vez que o saldo dobra.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="praticar">
+ <div class="wrap two">
+  <div class="q">
+   <h2>Para fixar</h2>
+   <p><strong>Propósito real.</strong> Pense numa organização que você conhece bem. Qual é o propósito dela pelo que ela faz, e não pelo que diz?</p>
+   <p><strong>O ralo esquecido.</strong> Que problema você vem tentando resolver só abrindo a torneira? Existe uma saída que poderia ser fechada?</p>
+   <p><strong>O estoque lento.</strong> Lembre de um resultado que demorou mais do que você esperava. Qual estoque estava no meio do caminho, absorvendo a mudança?</p>
+   <p><strong>Os dois laços juntos.</strong> Na sua conta bancária, qual laço é de reforço e qual decisão sua funciona como laço de equilíbrio?</p>
+  </div>
+  <div>
+   <h3>Mapeie um sistema do seu dia a dia</h3>
+   <p class="cap">Sugestões: sua energia ao longo do dia, sua caixa de e-mails ou suas finanças do mês. O rascunho fica salvo só neste navegador; use o botão para copiar e colar as respostas na conversa.</p>
+   <form id="ex">
+    <label for="e1">Sistema escolhido<textarea id="e1" rows="2"></textarea></label>
+    <label for="e2">Estoque principal <span>O que se acumula e como você mediria</span><textarea id="e2"></textarea></label>
+    <label for="e3">Fluxos de entrada <span>O que faz o estoque subir</span><textarea id="e3"></textarea></label>
+    <label for="e4">Fluxos de saída <span>O que faz o estoque descer</span><textarea id="e4"></textarea></label>
+    <label for="e5">Laço de equilíbrio <span>Qual meta você persegue e o que faz quando se afasta dela</span><textarea id="e5"></textarea></label>
+    <label for="e6">Laço de reforço <span>Em que situação o estoque dispara ou desaba sozinho</span><textarea id="e6"></textarea></label>
+    <div class="btns"><button type="submit" id="copy">Copiar respostas</button><span id="copied" class="cap" aria-live="polite"></span></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer class="band foot"><div class="wrap">Material de estudo baseado no capítulo 1 de <em>Pensando em Sistemas</em> (Donella H. Meadows). Os números das simulações são ilustrativos.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* sistema: barras */
+const parts=[
+ {n:'Elementos',d:'Jogadores, bola, campo',v:90,i:20},
+ {n:'Interconexões',d:'Regras, passes, comunicação',v:50,i:60},
+ {n:'Propósito',d:'Vencer, divertir, faturar',v:15,i:95}];
+$('bars').innerHTML=parts.map(p=>`<div class="bar"><h4>${p.n}</h4><small>${p.d}</small>
+<div class="row"><span>quão visível</span><div class="track"><div class="fill v" style="width:${p.v}%"></div></div></div>
+<div class="row"><span>efeito de mudar</span><div class="track"><div class="fill i" style="width:${p.i}%"></div></div></div></div>`).join('')+
+'<p class="cap">Escala qualitativa, que traduz o argumento do capítulo: mexer nos elementos costuma ter o menor efeito; mexer no propósito, o maior.</p>';
+
+const steps=[
+ ['Só os fluxos mudam o estoque','Se a entrada supera a saída, o estoque sobe; se é menor, desce; se são iguais, fica parado, num equilíbrio dinâmico em que tudo corre e nada muda.'],
+ ['Dá para subir o estoque fechando o ralo','Tendemos a olhar só a entrada. Reter clientes, reduzir desperdício ou evitar o desgaste de uma relação aumenta o estoque tanto quanto conquistar algo novo.'],
+ ['Estoques mudam devagar','Por isso funcionam como amortecedores e atrasos: dão estabilidade e permitem que entrada e saída fiquem descasadas por um tempo, mas também fazem as mudanças demorarem a aparecer.']];
+$('steps').innerHTML=steps.map((s,k)=>`<div class="step"><i>${k+1}</i><p><strong>${s[0]}</strong>${s[1]}</p></div>`).join('');
+
+/* gráfico de linhas genérico */
+function chart(svg,{series,xMax,yMin=0,yMax,xl,yl,dots=[]}){
+ const W=svg.clientWidth||600,H=svg.clientHeight||220,L=48,R=16,T=26,B=34;
+ const x=v=>L+(W-L-R)*v/xMax,y=v=>T+(H-T-B)*(1-(v-yMin)/(yMax-yMin));
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g='';
+ for(let k=0;k<=4;k++){const v=yMin+(yMax-yMin)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".18"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".8">${Math.round(v).toLocaleString('pt-BR')}</text>`}
+ for(let k=0;k<=4;k++){const v=xMax*k/4;g+=`<text x="${x(v)}" y="${H-12}" text-anchor="${k==4?'end':'middle'}" font-size="13" fill="currentColor" opacity=".8">${Math.round(v)}${k==4?' '+xl:''}</text>`}
+ g+=`<text x="${L-40}" y="${T-12}" font-size="13" fill="currentColor" opacity=".8">${yl}</text>`;
+ for(const s of series){
+  if(s.ref){g+=`<line x1="${L}" x2="${W-R}" y1="${y(s.ref)}" y2="${y(s.ref)}" stroke="${s.c}" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-R}" y="${y(s.ref)-6}" text-anchor="end" font-size="13" font-weight="600" fill="${s.c}">${s.label}</text>`;continue}
+  if(!s.pts.length)continue;
+  g+=`<polyline fill="none" stroke="${s.c}" stroke-width="3" stroke-linejoin="round" points="${s.pts.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/>`;
+  if(s.label){const p=s.pts[s.lp??s.pts.length-1];g+=`<text x="${Math.min(x(p[0])+6,W-R-90)}" y="${y(p[1])+(s.dy||-8)}" font-size="13" font-weight="600" fill="${s.c}">${s.label}</text>`}
+ }
+ for(const d of dots)g+=`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="5" fill="${d[2]}"/><text x="${x(d[0])-8}" y="${y(d[1])-10}" text-anchor="end" font-size="13" fill="currentColor">${d[3]}</text>`;
+ svg.innerHTML=g;
+}
+
+/* banheira */
+let S=50,t=0,run=true,hist=[[0,50]],acc=0,last=null;
+const fin=$('fin'),fout=$('fout');
+const MAXS=100,SPEED=3;
+function drawTub(){
+ const I=+fin.value,O=+fout.value,h=S/MAXS*148,sy=268-h;
+ $('water').setAttribute('y',sy);$('water').setAttribute('height',h+12);
+ $('surf').setAttribute('y',sy);$('surf').style.display=S>0.2?'':'none';
+ const wi=I?3+I*1.3:0;$('instream').setAttribute('width',wi);$('instream').setAttribute('x',114-wi/2);$('instream').setAttribute('height',Math.max(0,sy-56));
+ const eo=S<=0?Math.min(I,O):O,wo=eo?3+eo*1.1:0;$('outstream').setAttribute('width',wo);$('outstream').setAttribute('x',300-wo/2);
+ const lab=$('stocklabel');lab.textContent='estoque: '+fmt(S,0)+' L';lab.setAttribute('y',Math.min(258,Math.max(sy+26,150)));lab.setAttribute('fill',S<20?'#0f1e2e':'#063355');
+ $('oin').textContent=fmt(I,1)+' L/min';$('oout').textContent=fmt(O,1)+' L/min';
+ const d=I-O;$('rs').textContent=fmt(S)+' L';$('rd').textContent=(d>0?'+':'')+fmt(d,1)+' L/min';$('rt').textContent=Math.floor(t)+' min';
+ let m;
+ if(S>=MAXS&&d>0)m='A banheira <em>transbordou</em>: o estoque bateu no limite físico e o excesso sai por outro caminho.';
+ else if(S<=0&&d<0)m='Banheira vazia. O ralo não consegue tirar o que <em>não existe</em>: a saída real caiu para o tamanho da entrada.';
+ else if(d>0)m='Entrada maior que saída: o estoque <em>sobe</em>, mesmo com o ralo aberto.';
+ else if(d<0)m='Saída maior que entrada: o estoque <em>desce</em>, mesmo com a torneira aberta.';
+ else m='Entrada igual à saída: <em>equilíbrio dinâmico</em>. A água corre, o nível não muda.';
+ $('msg').innerHTML=m;
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===fin.value+','+fout.value));
+}
+function drawH(){const t0=Math.max(0,t-120);chart($('hchart'),{series:[{pts:hist.filter(p=>p[0]>=t0).map(p=>[p[0]-t0,p[1]]),c:'#4cc3e6'}],xMax:120,yMax:100,xl:'minutos',yl:'litros'})}
+function tick(ts){
+ if(last!==null&&run){
+  let dt=Math.min(0.1,(ts-last)/1000)*SPEED;
+  const I=+fin.value,O=+fout.value;
+  S=Math.min(MAXS,Math.max(0,S+(I-O)*dt));t+=dt;acc+=dt;
+  if(acc>=0.5){acc=0;hist.push([t,S]);if(hist.length>400)hist.shift();drawH()}
+  drawTub();
+ }
+ last=ts;requestAnimationFrame(tick);
+}
+fin.oninput=fout.oninput=drawTub;
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.p.split(',');fin.value=a;fout.value=c;drawTub()});
+$('pause').onclick=()=>{run=!run;$('pause').textContent=run?'Pausar':'Continuar'};
+$('reset').onclick=()=>{S=50;t=0;hist=[[0,50]];drawTub();drawH()};
+
+/* café */
+function drawC(){
+ const Ta=+$('room').value;$('oroom').textContent=Ta+' °C';
+ const a=[],b=[];let c=85,s=4;
+ for(let m=0;m<=60;m++){a.push([m,c]);b.push([m,s]);c+=0.08*(Ta-c);s+=0.08*(Ta-s)}
+ chart($('cchart'),{series:[{ref:Ta,c:'var(--bal)',label:'meta: sala'},{pts:a,c:'var(--accent)',label:'café',lp:4,dy:-6},{pts:b,c:'var(--bal)',label:'suco gelado',lp:4,dy:18}],xMax:60,yMax:90,xl:'minutos',yl:'°C'});
+}
+$('room').oninput=drawC;
+
+/* juros */
+function drawR(){
+ const r=+$('rate').value;$('orate').textContent=fmt(r,r%1?1:0)+'%';
+ const ex=Math.log(2)/Math.log(1+r/100);$('d70').textContent=fmt(70/r);$('dex').textContent=fmt(ex);
+ const pts=[];for(let y=0;y<=30;y+=0.25)pts.push([y,1000*Math.pow(1+r/100,y)]);
+ const top=pts[pts.length-1][1],yMax=Math.max(4000,Math.ceil(top/4000)*4000),dots=[];
+ for(let k=1;ex*k<=30;k++)dots.push([ex*k,1000*2**k,'var(--accent)','×'+2**k]);
+ chart($('rchart'),{series:[{pts,c:'var(--accent)'}],xMax:30,yMax,xl:'anos',yl:'R$',dots:dots.slice(-4)});
+}
+$('rate').oninput=drawR;
+
+const ro=new ResizeObserver(()=>{drawH();drawC();drawR()});
+['hchart','cchart','rchart'].forEach(i=>ro.observe($(i)));
+
+/* exercício */
+const ids=['e1','e2','e3','e4','e5','e6'],KEY='meadows-cap1-exercicio';
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(sv[i])$(i).value=sv[i]})}catch(e){}
+$('ex').oninput=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}};
+$('ex').onsubmit=async ev=>{
+ ev.preventDefault();
+ const txt=ids.map(i=>$(i).closest('label').firstChild.textContent.trim()+': '+($(i).value.trim()||'(em branco)')).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copiado. Cole na conversa.'}
+ catch(e){$('copied').textContent='Não consegui copiar automaticamente; selecione o texto dos campos e copie à mão.'}
+};
+
+drawTub();drawH();drawC();drawR();
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
