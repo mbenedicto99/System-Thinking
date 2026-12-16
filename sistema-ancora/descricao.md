@@ -21,7 +21,9 @@ Primeiro esboço com o vocabulário dos capítulos 1 e 2:
 
 ## O problema persistente
 
-_A definir com Marcos._
+Dois problemas que voltam sempre (Marcos, 16/12/2026): perdas de perecíveis e caminhões saindo vazios ou com pouca carga.
+
+Hipótese inicial a testar: os dois podem estar ligados por metas em conflito. Encher o caminhão pede esperar acumular pedidos, o que segura o perecível mais tempo no centro e aumenta a perda. Entregar com frequência mantém o produto fresco, mas faz caminhões saírem vazios. Seriam dois laços de equilíbrio puxando o mesmo fluxo de expedição para alvos diferentes, como no termostato.
 
 ## Eventos recentes
 
