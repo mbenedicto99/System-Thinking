@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoológico de sistemas</title>
+<meta name="claude:search" content="Página de estudo visual do capítulo 2 de Pensando em Sistemas, de Donella Meadows. Simulações interativas de uma concessionária com atrasos, de um termostato com dois laços de equilíbrio, de uma população com mudança de dominância entre laços, da extração de petróleo e de uma pescaria. Termina com perguntas, o modelo da concessionária para planilha e um formulário de respostas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1520);--ink:light-dark(#0f1e2e,#e4edf5);--muted:light-dark(#4a5b6c,#a3b5c6);
+--deep:light-dark(#0b4a86,#072845);--pale:light-dark(#e8f4fb,#10243a);--line:light-dark(#c9dbe8,#24405c);
+--water:#4cc3e6;--accent:#ff6b4a;--bal:light-dark(#0b6fb8,#5fb8f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
+h3{font-size:21px;font-weight:600;margin-top:1.2em}
+p{max-width:68ch;margin:0 0 1em}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#fff}
+.hero p{color:#d8e9f7}
+.hero-grid{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}}
+.ctrl{display:grid;gap:10px;margin:14px 0}
+.ctrl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-weight:500;max-width:440px}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;accent-color:var(--bal);margin:0}
+.hero input[type=range]{accent-color:var(--water)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:hover{background:rgba(127,127,127,.15)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero button.on{background:#fff;color:var(--deep);border-color:#fff}
+svg.c{width:100%;height:260px;display:block;color:var(--ink)}
+.hero svg.c{color:#fff;height:300px}
+.cap{font-size:14px;color:var(--muted);margin:6px 0 0}
+.hero .cap{color:#bcd6ec}
+.figs{display:flex;flex-wrap:wrap;gap:8px 36px;margin:10px 0}
+.figs b{display:block;font:700 clamp(28px,4vw,40px)/1.05 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--muted)}
+.hero .figs span{color:#bcd6ec}
+.verdict{font:600 18px/1.4 Outfit,sans-serif;margin:8px 0 0;min-height:2.8em}
+.hero .verdict{color:#fff}
+.verdict em{font-style:normal;color:var(--accent)}
+.hero .verdict em{color:var(--water)}
+nav.scroll{display:flex;gap:6px 22px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:500}
+nav a{color:var(--ink);text-decoration:none;padding:8px 0}
+nav a:hover{color:var(--bal);text-decoration:underline}
+.two{display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.pale{background:var(--pale)}
+figure{margin:0 0 8px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.lesson{font:600 19px/1.4 Outfit,sans-serif;border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0;max-width:60ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+code{font-size:14px;overflow-wrap:anywhere}
+.q p{font-size:17px}.q strong{font-family:Outfit,sans-serif;font-weight:600}
+form{display:grid;gap:16px;margin-top:8px}
+form label{display:grid;gap:6px;font-weight:600}
+textarea{font:16px/1.5 Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:80px;resize:vertical}
+.foot{background:var(--deep);color:#d8e9f7;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>Reagir mais rápido pode piorar a oscilação</h1>
+   <p>Capítulo 2 de <em>Pensando em Sistemas</em>. Uma concessionária vende 20 carros por dia e quer manter estoque para 10 dias. No dia 25 as vendas sobem 10%. Mexa nos três atrasos e veja o estoque balançar.</p>
+   <div class="ctrl">
+    <label for="dp">Atraso de percepção<output id="odp"></output><input type="range" id="dp" min="1" max="10" step="1" value="5"></label>
+    <label for="dr">Atraso de resposta<output id="odr"></output><input type="range" id="dr" min="1" max="10" step="1" value="3"></label>
+    <label for="dd">Atraso de entrega<output id="odd"></output><input type="range" id="dd" min="1" max="10" step="1" value="5"></label>
+   </div>
+   <div class="btns" role="group" aria-label="Situações prontas">
+    <button type="button" data-c="5,3,5">Situação do livro</button>
+    <button type="button" data-c="5,2,5">Gerente apressado</button>
+    <button type="button" data-c="5,6,5">Gerente paciente</button>
+   </div>
+  </div>
+  <div>
+   <svg class="c" id="cchart" role="img" aria-label="Estoque de carros ao longo de 100 dias, oscilando em torno do estoque desejado"></svg>
+   <div class="figs">
+    <div><b id="cmax"></b><span>pico do estoque</span></div>
+    <div><b id="cmin"></b><span>vale do estoque</span></div>
+   </div>
+   <p class="verdict" id="cverd" aria-live="polite"></p>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+ <a href="#termostato">Termostato</a><a href="#populacao">População</a><a href="#atrasos">Atrasos</a><a href="#recursos">Petróleo e pesca</a><a href="#praticar">Praticar</a>
+</nav>
+
+<section class="band" id="termostato">
+ <div class="wrap two">
+  <div>
+   <h2>Dois laços de equilíbrio puxam para lados opostos</h2>
+   <p>O termostato aquece a sala até a meta, enquanto o calor vaza para fora pelas paredes. São dois laços de equilíbrio com alvos diferentes, disputando o mesmo estoque. Como o vazamento nunca para, a sala se estabiliza abaixo da meta: o aquecedor só trabalha quando já existe uma diferença.</p>
+   <figure id="fterm"></figure>
+   <p class="lesson">A informação de um laço só afeta o comportamento futuro. Por isso a meta de um laço de equilíbrio precisa compensar o que drena o estoque.</p>
+  </div>
+  <div>
+   <div class="ctrl">
+    <label for="ts">Meta do termostato<output id="ots"></output><input type="range" id="ts" min="14" max="26" step="1" value="18"></label>
+    <label for="to">Temperatura lá fora<output id="oto"></output><input type="range" id="to" min="-10" max="20" step="1" value="10"></label>
+    <label for="tk">Vazamento das paredes<output id="otk"></output><input type="range" id="tk" min="1" max="6" step="1" value="3"></label>
+   </div>
+   <svg class="c" id="tchart" role="img" aria-label="Temperatura da sala ao longo de 8 horas, estabilizando abaixo da meta"></svg>
+   <div class="figs"><div><b id="tgap" style="color:var(--accent)"></b><span>abaixo da meta no equilíbrio</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band pale" id="populacao">
+ <div class="wrap two">
+  <div>
+   <h2>Quem domina muda o rumo</h2>
+   <p>A população tem um laço de reforço (mais pessoas, mais nascimentos) e um de equilíbrio (mais pessoas, mais mortes). Enquanto a natalidade supera a mortalidade, o reforço domina e a curva cresce exponencialmente. Quando as taxas se cruzam, a dominância passa para o equilíbrio e o comportamento muda, sem que nenhuma peça nova entre no sistema. O capital de uma economia industrial tem a mesma estrutura: investimento no lugar dos nascimentos, depreciação no lugar das mortes.</p>
+   <figure id="fpop"></figure>
+   <p class="lesson">Sistemas com a mesma estrutura de realimentação produzem o mesmo tipo de comportamento, por mais diferentes que pareçam.</p>
+  </div>
+  <div>
+   <div class="btns" role="group" aria-label="Cenários">
+    <button type="button" data-s="0">Taxas constantes</button>
+    <button type="button" data-s="1">Natalidade cai</button>
+    <button type="button" data-s="2">Mortalidade sobe</button>
+   </div>
+   <svg class="c" id="pchart" role="img" aria-label="População em bilhões ao longo de 100 anos, com a faixa indicando qual laço domina"></svg>
+   <p class="cap" id="pcap"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="atrasos">
+ <div class="wrap two">
+  <div>
+   <h2>Atrasos são o motor da oscilação</h2>
+   <p>A concessionária do topo da página é um único laço de equilíbrio: o estoque se afasta do desejado, o gerente pede mais carros, os carros chegam e o estoque volta. O problema está nas três barras duplas do diagrama. O gerente leva dias para perceber que as vendas mudaram, mais alguns para decidir quanto pedir, e a fábrica leva outros dias para entregar. Quando os carros chegam, a falta já virou excesso.</p>
+   <p>O resultado intuitivo falha aqui. Encurtar o atraso de resposta faz o gerente pedir demais sobre informação velha, e a oscilação cresce. Alongar a resposta suaviza o vaivém. Em geral, o atraso que o gerente controla não é o que causa o problema, e mexer nele com pressa piora.</p>
+   <p class="lesson">Atrasos estão em toda parte e determinam fortemente o comportamento. Mudar a duração de um atraso pode mudar tudo.</p>
+  </div>
+  <figure>
+   <svg viewBox="0 0 520 320" role="img" aria-label="Laço de equilíbrio da concessionária: estoque, discrepância, pedidos e entregas, com atrasos de resposta, entrega e percepção">
+    <defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--bal)"/></marker></defs>
+    <g fill="none" stroke="var(--bal)" stroke-width="2.5" marker-end="url(#ab)">
+     <path d="M246.5 50.3 A110 110 0 0 1 299.7 103.5"/>
+     <path d="M299.7 196.5 A110 110 0 0 1 246.5 249.7"/>
+     <path d="M153.5 249.7 A110 110 0 0 1 100.3 196.5"/>
+     <path d="M100.3 103.5 A110 110 0 0 1 153.5 50.3"/>
+     <path d="M400 104 L350 140"/>
+     <path d="M440 236 L440 110"/>
+    </g>
+    <g stroke="var(--accent)" stroke-width="3">
+     <path d="M270 220 l14 14 M276 214 l14 14"/>
+     <path d="M116 234 l14 -14 M110 228 l14 -14"/>
+     <path d="M430 176 h20 M430 168 h20"/>
+    </g>
+    <g font-family="Outfit,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="var(--bal)">
+     <text x="296" y="62" fill="var(--accent)">−</text><text x="304" y="256">+</text><text x="96" y="256">+</text><text x="102" y="62">+</text><text x="366" y="112">+</text>
+    </g>
+    <circle cx="200" cy="150" r="28" fill="var(--bal)"/>
+    <text x="200" y="159" text-anchor="middle" fill="#fff" font-size="26" font-weight="700" font-family="Outfit,sans-serif">B</text>
+    <g fill="currentColor" font-size="14" font-weight="600" font-family="Inter,sans-serif" text-anchor="middle">
+     <text x="200" y="36">estoque de carros</text>
+     <text x="318" y="155">discrepância</text>
+     <text x="200" y="278">pedidos à fábrica</text>
+     <text x="70" y="155">entregas</text>
+     <text x="440" y="96">estoque desejado</text>
+     <text x="440" y="256">vendas percebidas</text>
+    </g>
+    <g fill="var(--accent)" font-size="13" font-family="Inter,sans-serif" text-anchor="middle">
+     <text x="296" y="222" text-anchor="start">resposta</text><text x="104" y="222" text-anchor="end">entrega</text><text x="424" y="176" text-anchor="end">percepção</text>
+    </g>
+   </svg>
+   <figcaption>As barras duplas marcam atrasos. O sinal negativo entre estoque e discrepância fecha um laço de equilíbrio, que com atrasos passa do ponto para os dois lados.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band pale" id="recursos">
+ <div class="wrap">
+  <h2>Dois estoques: o capital e o recurso de que ele vive</h2>
+  <p>Agora o capital (poços, barcos) cresce por um laço de reforço, reinvestindo o lucro, mas o lucro depende de outro estoque: o recurso. Num recurso não renovável o limite está no estoque; num renovável, está no fluxo de regeneração.</p>
+  <figure id="fres"></figure>
+  <div class="two">
+   <div>
+    <h3>Petróleo: crescer, atingir o pico, desabar</h3>
+    <p>Três jazidas, uma com o dobro e outra com o quádruplo da primeira. Cada duplicação do recurso empurra o pico só uns poucos anos para frente, e a queda depois dele fica mais brusca.</p>
+    <svg class="c" id="ochart" role="img" aria-label="Extração anual de petróleo para três tamanhos de jazida, com picos sucessivamente mais tardios e mais altos"></svg>
+    <div class="figs" id="ofigs"></div>
+   </div>
+   <div>
+    <h3>Pesca: equilíbrio, oscilação ou colapso</h3>
+    <p>Os peixes se regeneram mais rápido quando a população está pela metade da capacidade do mar. Aumente a eficiência da frota (tecnologia de captura) e observe o estoque de peixes.</p>
+    <div class="ctrl"><label for="fe">Eficiência da frota<output id="ofe"></output><input type="range" id="fe" min="2" max="34" step="1" value="12"></label></div>
+    <svg class="c" id="fchart" role="img" aria-label="Estoque de peixes ao longo de 150 anos para a eficiência escolhida"></svg>
+    <p class="verdict" id="fverd" aria-live="polite"></p>
+   </div>
+  </div>
+  <p class="lesson">Num sistema físico que cresce, há pelo menos um laço de reforço que puxa o crescimento e pelo menos um de equilíbrio que esbarra num limite.</p>
+ </div>
+</section>
+
+<section class="band" id="praticar">
+ <div class="wrap two">
+  <div class="q">
+   <h2>Para fixar</h2>
+   <p><strong>A meta compensada.</strong> Por que o termostato nunca alcança exatamente a temperatura desejada quando há perda de calor constante?</p>
+   <p><strong>Troca de comando.</strong> O que acontece com o comportamento de um sistema quando a dominância passa de um laço para outro? Onde você já viu isso acontecer?</p>
+   <p><strong>Pressa que atrapalha.</strong> Por que reagir mais rápido, na concessionária, pode aumentar as oscilações em vez de reduzi-las?</p>
+   <p><strong>No seu sistema.</strong> Que atraso existe no sistema que você mapeou no capítulo 1? É de percepção, de resposta ou de entrega?</p>
+   <h3>O modelo da concessionária para a planilha</h3>
+   <p class="cap">Uma linha por dia. Comece com estoque 200 e vendas percebidas 20; as entregas dos primeiros dias são 20.</p>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Coluna</th><th>Fórmula</th></tr></thead>
+    <tbody id="model"></tbody>
+   </table></div>
+  </div>
+  <div>
+   <h3>Suas respostas</h3>
+   <p class="cap">O rascunho fica salvo só neste navegador. Use o botão para copiar e colar na conversa.</p>
+   <form id="ex">
+    <label for="q1">A meta compensada<textarea id="q1"></textarea></label>
+    <label for="q2">Troca de comando<textarea id="q2"></textarea></label>
+    <label for="q3">Pressa que atrapalha<textarea id="q3"></textarea></label>
+    <label for="q4">No seu sistema<textarea id="q4"></textarea></label>
+    <div class="btns"><button type="submit">Copiar respostas</button><span id="copied" class="cap" aria-live="polite"></span></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer class="band foot"><div class="wrap">Material de estudo baseado no capítulo 2 de <em>Pensando em Sistemas</em> (Donella H. Meadows). Os modelos são simplificações dos do livro e os números são ilustrativos.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+function chart(svg,{series,xMax,yMin=0,yMax,xl,yl,bands=[]}){
+ const W=svg.clientWidth||600,H=svg.clientHeight||260,L=48,R=16,T=26,B=34;
+ const x=v=>L+(W-L-R)*v/xMax,y=v=>T+(H-T-B)*(1-(v-yMin)/(yMax-yMin));
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g='';
+ for(const b of bands)g+=`<rect x="${x(b[0])}" y="${T}" width="${Math.max(0,x(b[1])-x(b[0]))}" height="${H-T-B}" fill="${b[2]}" opacity=".13"/><text x="${(x(b[0])+x(b[1]))/2}" y="${T+16}" text-anchor="middle" font-size="13" font-weight="600" fill="${b[2]}">${x(b[1])-x(b[0])>70?b[3]:''}</text>`;
+ for(let k=0;k<=4;k++){const v=yMin+(yMax-yMin)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".18"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".8">${fmt(v,Math.abs(yMax-yMin)<20?1:0)}</text>`}
+ for(let k=0;k<=4;k++){const v=xMax*k/4;g+=`<text x="${x(v)}" y="${H-12}" text-anchor="${k==4?'end':'middle'}" font-size="13" fill="currentColor" opacity=".8">${Math.round(v)}${k==4?' '+xl:''}</text>`}
+ g+=`<text x="${L-40}" y="${T-12}" font-size="13" fill="currentColor" opacity=".8">${yl}</text>`;
+ for(const s of series){
+  if(s.ref!==undefined){g+=`<line x1="${L}" x2="${W-R}" y1="${y(s.ref)}" y2="${y(s.ref)}" stroke="${s.c}" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-R}" y="${y(s.ref)+(s.dy||-6)}" text-anchor="end" font-size="13" font-weight="600" fill="${s.c}">${s.label}</text>`;continue}
+  g+=`<polyline fill="none" stroke="${s.c}" stroke-width="${s.w||3}" stroke-linejoin="round" opacity="${s.o||1}" points="${s.pts.map(p=>x(p[0]).toFixed(1)+','+y(Math.max(yMin,Math.min(yMax,p[1]))).toFixed(1)).join(' ')}"/>`;
+  if(s.label){const p=s.pts[s.lp??s.pts.length-1];g+=`<text x="${Math.min(x(p[0])+6,W-R-80)}" y="${y(p[1])+(s.dy||-8)}" font-size="13" font-weight="600" fill="${s.c}">${s.label}</text>`}
+ }
+ svg.innerHTML=g;
+}
+
+/* diagrama estoque-fluxo com dois laços */
+function sf(stock,inL,outL,a,b){
+ const col=t=>t=='R'?'var(--accent)':'var(--bal)';
+ const loop=(d,lx,t,sub)=>`<path d="${d}" fill="none" stroke="${col(t)}" stroke-width="2.5" marker-end="url(#m${t})"/><circle cx="${lx}" cy="40" r="17" fill="${col(t)}"/><text x="${lx}" y="47" text-anchor="middle" fill="#fff" font-size="19" font-weight="700" font-family="Outfit,sans-serif">${t}</text><text x="${lx}" y="16" text-anchor="middle" font-size="13" fill="currentColor">${sub}</text>`;
+ return `<svg viewBox="0 0 560 190" role="img" aria-label="Estoque ${stock} com entrada ${inL} e saída ${outL}">
+ <defs>${['R','B'].map(t=>`<marker id="m${t}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col(t)}"/></marker>`).join('')}</defs>
+ <g stroke="var(--water)" stroke-width="6" fill="none"><line x1="40" y1="120" x2="206" y2="120"/><line x1="354" y1="120" x2="520" y2="120"/></g>
+ <path d="M110 102 L130 120 L110 138 Z M150 102 L130 120 L150 138 Z M410 102 L430 120 L410 138 Z M450 102 L430 120 L450 138 Z" fill="var(--accent)"/>
+ <rect x="210" y="88" width="140" height="64" rx="6" fill="var(--deep)"/>
+ <text x="280" y="126" text-anchor="middle" fill="#fff" font-size="17" font-weight="600" font-family="Outfit,sans-serif">${stock}</text>
+ ${loop('M240 86 C240 40, 140 40, 132 96',185,a[0],a[1])}
+ ${loop('M320 86 C320 40, 420 40, 428 96',375,b[0],b[1])}
+ <g fill="currentColor" font-size="14" font-family="Inter,sans-serif" text-anchor="middle"><text x="130" y="168">${inL}</text><text x="430" y="168">${outL}</text></g></svg>`;
+}
+$('fterm').innerHTML=sf('calor na sala','aquecimento','vazamento',['B','meta: termostato'],['B','alvo: lá fora'])+'<figcaption>Dois laços de equilíbrio sobre o mesmo estoque, cada um com seu alvo.</figcaption>';
+$('fpop').innerHTML=sf('população','nascimentos','mortes',['R','natalidade'],['B','mortalidade'])+'<figcaption>Reforço na entrada, equilíbrio na saída. O que domina depende das taxas.</figcaption>';
+$('fres').innerHTML=sf('capital','investimento','depreciação',['R','lucro reinvestido'],['B','vida útil'])+'<figcaption>O lucro que alimenta o reforço vem da extração, e a extração rende menos conforme o recurso se esgota. Esse é o laço de equilíbrio que impõe o limite.</figcaption>';
+
+/* concessionária */
+function car(Dp,Dr,Dd){let inv=200,p=20,pipe=Array(Dd).fill(20),o=[],des=[];
+ for(let t=0;t<=100;t++){const s=t>=25?22:20;p+=(s-p)/Dp;const d0=10*p;const ord=Math.max(0,p+(d0-inv)/Dr);pipe.push(ord);inv+=pipe.shift()-s;o.push([t,inv]);des.push([t,d0])}
+ return [o,des]}
+function drawCar(){
+ const v=['dp','dr','dd'].map(i=>+$(i).value);['dp','dr','dd'].forEach((i,k)=>$('o'+i).textContent=v[k]+(v[k]>1?' dias':' dia'));
+ const [o,des]=car(...v),ys=o.slice(25).map(p=>p[1]),mx=Math.max(...ys),mn=Math.min(...ys);
+ chart($('cchart'),{series:[{pts:des,c:'#bcd6ec',w:2,label:'estoque desejado',lp:12,dy:-8},{pts:o,c:'#4cc3e6'},{ref:220,c:'transparent',label:''}],xMax:100,yMin:100,yMax:420,xl:'dias',yl:'carros',bands:[[25,100,'#ffffff','vendas sobem 10%']]});
+ $('cmax').textContent=Math.round(mx);$('cmin').textContent=Math.round(mn);
+ const amp=mx-mn,last=o.slice(80).map(p=>p[1]),la=Math.max(...last)-Math.min(...last);
+ $('cverd').innerHTML=la<8?'O estoque <em>se acomoda</em> perto do novo alvo de 220 carros.':la>amp*0.7?'A oscilação <em>não diminui</em>: cada correção chega tarde e passa do ponto.':'O estoque <em>oscila e vai amortecendo</em> em torno de 220 carros.';
+ document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===v.join(',')));
+}
+['dp','dr','dd'].forEach(i=>$(i).oninput=drawCar);
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{b.dataset.c.split(',').forEach((v,k)=>$(['dp','dr','dd'][k]).value=v);drawCar()});
+
+/* termostato */
+function drawTerm(){
+ const S=+$('ts').value,O=+$('to').value,k=+$('tk').value/10;
+ $('ots').textContent=S+' °C';$('oto').textContent=O+' °C';$('otk').textContent=['','muito baixo','baixo','médio','alto','muito alto','enorme'][+$('tk').value];
+ let T=O,pts=[];for(let i=0;i<=80;i++){pts.push([i/10,T]);const heat=Math.min(6,Math.max(0,S-T));T+=(heat-(T-O)*k)*0.1}
+ chart($('tchart'),{series:[{ref:S,c:'var(--bal)',label:'meta '+S+' °C'},{ref:O,c:'var(--muted)',label:'lá fora '+O+' °C',dy:16},{pts,c:'var(--accent)',label:'sala',lp:12,dy:-8}],xMax:8,yMin:-10,yMax:30,xl:'horas',yl:'°C'});
+ $('tgap').textContent=fmt(S-T)+' °C';
+}
+['ts','to','tk'].forEach(i=>$(i).oninput=drawTerm);
+
+/* população */
+let sc=0;
+function drawPop(){
+ let P=7,pts=[],bands=[],cur=null;
+ for(let yv=0;yv<=100;yv++){let b=.021,d=.009;
+  if(sc==1)b=yv<10?.021:yv>60?.009:.021-.012*(yv-10)/50;
+  if(sc==2)d=yv<30?.009:yv>70?.03:.009+.021*(yv-30)/40;
+  pts.push([yv,P]);const dom=b-d>0.0005?'R':b-d<-0.0005?'B':'=';
+  if(!cur||cur[4]!==dom){cur=[yv,yv,dom=='R'?'var(--accent)':dom=='B'?'var(--bal)':'var(--muted)',dom=='R'?'reforço domina':dom=='B'?'equilíbrio domina':'empate',dom];bands.push(cur)}cur[1]=yv;
+  P*=1+b-d}
+ chart($('pchart'),{series:[{pts,c:'var(--ink)'}],xMax:100,yMax:24,xl:'anos',yl:'bilhões',bands});
+ $('pcap').textContent=['Natalidade de 2,1% e mortalidade de 0,9% ao ano para sempre: o reforço domina o tempo todo e a população dobra a cada 58 anos.','A natalidade cai de 2,1% para 0,9% entre os anos 10 e 60. Ao se igualar à mortalidade, os dois laços se anulam e a curva vira um S.','A mortalidade sobe de 0,9% para 3% entre os anos 30 e 70. Quando passa da natalidade, o laço de equilíbrio assume e a população encolhe.'][sc];
+ document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===sc));
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sc=+b.dataset.s;drawPop()});
+
+/* petróleo */
+function oil(R0){let R=R0,K=5,o=[];for(let t=0;t<=120;t++){const yv=Math.min(1,R/1000);const E=Math.min(R,K*yv*.5);R-=E;const pr=E-K*.15;K=Math.max(0,K+Math.min(.12*K,Math.max(0,pr*.5))-K*.05);o.push([t,E])}return o}
+const oils=[[1000,'var(--muted)','1×'],[2000,'var(--bal)','2×'],[4000,'var(--accent)','4×']].map(([r,c,l])=>{const pts=oil(r);let pk=0;pts.forEach((p,i)=>{if(p[1]>pts[pk][1])pk=i});return {pts,c,label:'jazida '+l,lp:pk,dy:-8,pk,l}});
+$('ofigs').innerHTML=oils.map(s=>`<div><b style="color:${s.c}">ano ${s.pk}</b><span>pico da jazida ${s.l}</span></div>`).join('');
+function drawOil(){chart($('ochart'),{series:oils,xMax:120,yMax:220,xl:'anos',yl:'barris/ano'})}
+
+/* pesca */
+function drawFish(){
+ const e=+$('fe').value;$('ofe').textContent=e;
+ let F=900,C=5,pts=[],cat=[];
+ for(let t=0;t<=150;t++){const rg=F<20?0:.5*F*(1-F/1000);const H=Math.min(F,C*e*F/1000);pts.push([t,F]);cat.push([t,H*4]);F=Math.max(0,F+rg-H);C=Math.max(0,C+Math.min(.15*C,(H-C)*.05)-C*.05)}
+ chart($('fchart'),{series:[{pts:cat,c:'var(--muted)',w:2,label:'captura ×4',lp:20,dy:16},{pts,c:'var(--bal)',label:'peixes',lp:3,dy:-8}],xMax:150,yMax:1000,xl:'anos',yl:'peixes'});
+ const last=pts.slice(100).map(p=>p[1]),amp=Math.max(...last)-Math.min(...last);
+ $('fverd').innerHTML=pts[150][1]<1?'<em>Colapso.</em> A frota é tão eficiente que captura mais rápido do que os peixes conseguem se repor, e o estoque desaparece.':amp>40?'<em>Oscilação.</em> A frota cresce, esvazia o mar, encolhe por falta de lucro e o ciclo recomeça.':'<em>Equilíbrio.</em> A captura se ajusta à regeneração e os dois estoques se estabilizam.';
+}
+$('fe').oninput=drawFish;
+
+/* modelo */
+const rows=[['Vendas','20 até o dia 24, depois 22'],['Vendas percebidas','anterior + (vendas − anterior) ÷ atraso de percepção'],['Estoque desejado','10 × vendas percebidas'],['Pedidos','vendas percebidas + (desejado − estoque) ÷ atraso de resposta, nunca abaixo de zero'],['Entregas','pedidos feitos há "atraso de entrega" dias'],['Estoque','anterior + entregas − vendas']];
+$('model').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+const ro=new ResizeObserver(()=>{drawCar();drawTerm();drawPop();drawOil();drawFish()});
+['cchart','tchart','pchart','ochart','fchart'].forEach(i=>ro.observe($(i)));
+
+const ids=['q1','q2','q3','q4'],KEY='meadows-cap2-respostas';
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(sv[i])$(i).value=sv[i]})}catch(e){}
+$('ex').oninput=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}};
+$('ex').onsubmit=async ev=>{ev.preventDefault();
+ const txt=ids.map(i=>$(i).closest('label').firstChild.textContent.trim()+': '+($(i).value.trim()||'(em branco)')).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copiado. Cole na conversa.'}catch(e){$('copied').textContent='Não consegui copiar automaticamente; copie o texto dos campos à mão.'}};
+
+drawCar();drawTerm();drawPop();drawOil();drawFish();
+}
+</script>
+</body>
+</html>
