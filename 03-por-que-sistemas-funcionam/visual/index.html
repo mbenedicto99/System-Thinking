@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por que os sistemas funcionam</title>
+<meta name="claude:search" content="Página de estudo visual do capítulo 3 de Pensando em Sistemas, de Donella Meadows, sobre resiliência, auto-organização e hierarquia. Uma bola numa bacia mostra a resiliência diante de choques, um autômato celular mostra regras simples gerando padrões complexos e a parábola dos dois relojoeiros mostra por que hierarquias estáveis funcionam. Aplica os conceitos a um centro de distribuição de supermercados e termina com perguntas e formulário de respostas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1520);--ink:light-dark(#0f1e2e,#e4edf5);--muted:light-dark(#4a5b6c,#a3b5c6);
+--deep:light-dark(#0b4a86,#072845);--pale:light-dark(#e8f4fb,#10243a);--line:light-dark(#c9dbe8,#24405c);
+--water:#4cc3e6;--accent:#ff6b4a;--bal:light-dark(#0b6fb8,#5fb8f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
+h3{font-size:21px;font-weight:600;margin-top:1.2em}
+p{max-width:68ch;margin:0 0 1em}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#fff}
+.hero p{color:#d8e9f7}
+.hero-grid{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}}
+.ctrl{display:grid;gap:10px;margin:14px 0}
+.ctrl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-weight:500;max-width:440px}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;accent-color:var(--bal);margin:0}
+.hero input[type=range]{accent-color:var(--water)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:hover{background:rgba(127,127,127,.15)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero button.on{background:#fff;color:var(--deep);border-color:#fff}
+svg.c{width:100%;height:260px;display:block;color:var(--ink)}
+.hero svg.c{color:#fff;height:300px}
+.cap{font-size:14px;color:var(--muted);margin:6px 0 0}
+.hero .cap{color:#bcd6ec}
+.figs{display:flex;flex-wrap:wrap;gap:8px 36px;margin:10px 0}
+.figs b{display:block;font:700 clamp(28px,4vw,40px)/1.05 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--muted)}
+.hero .figs span{color:#bcd6ec}
+.verdict{font:600 18px/1.4 Outfit,sans-serif;margin:8px 0 0;min-height:2.8em}
+.hero .verdict{color:#fff}
+.verdict em{font-style:normal;color:var(--accent)}
+.hero .verdict em{color:var(--water)}
+nav.scroll{display:flex;gap:6px 22px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:500}
+nav a{color:var(--ink);text-decoration:none;padding:8px 0}
+nav a:hover{color:var(--bal);text-decoration:underline}
+.two{display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.pale{background:var(--pale)}
+figure{margin:0 0 8px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.lesson{font:600 19px/1.4 Outfit,sans-serif;border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0;max-width:60ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+code{font-size:14px;overflow-wrap:anywhere}
+.q p{font-size:17px}.q strong{font-family:Outfit,sans-serif;font-weight:600}
+form{display:grid;gap:16px;margin-top:8px}
+form label{display:grid;gap:6px;font-weight:600}
+textarea{font:16px/1.5 Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:80px;resize:vertical}
+.foot{background:var(--deep);color:#d8e9f7;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.land svg{width:100%;height:auto;display:block}
+#ca{width:100%;height:260px;display:block;border-radius:8px;background:var(--pale)}
+.rule{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rule div{display:grid;gap:3px;justify-items:center;font-size:12px}
+.rule i{display:flex;gap:2px}.rule b{width:12px;height:12px;border:1px solid var(--muted);display:block}
+.rule b.on{background:var(--ink)}
+.cmp{display:grid;gap:14px;margin:12px 0}
+.cmp .row{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center}
+.cmp .tr{height:28px;background:var(--line);border-radius:6px;overflow:hidden}
+.cmp .f{height:100%;border-radius:6px}
+.cmp small{display:block;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>Resiliência é o tamanho da bacia, não a calma da superfície</h1>
+   <p>Capítulo 3 de <em>Pensando em Sistemas</em>. A bola é o estado do centro de distribuição. A bacia é a folga que o traz de volta depois de um choque. Diminua a folga, aplique um choque e veja quando ele deixa de voltar.</p>
+   <div class="ctrl">
+    <label for="rw">Folga do sistema<output id="orw"></output><input type="range" id="rw" min="4" max="30" step="1" value="20"></label>
+    <label for="rs">Tamanho do choque<output id="ors"></output><input type="range" id="rs" min="2" max="30" step="1" value="12"></label>
+   </div>
+   <div class="btns">
+    <button type="button" id="shock">Aplicar choque</button>
+    <button type="button" id="fix">Recuperar o sistema</button>
+   </div>
+  </div>
+  <div class="land">
+   <svg viewBox="0 0 600 320" role="img" aria-label="Uma bola numa bacia; à direita da borda há uma queda para um estado de ruptura">
+    <defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7fc0"/><stop offset="1" stop-color="#0a3561"/></linearGradient>
+    <radialGradient id="bg" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ff6b4a"/></radialGradient></defs>
+    <path id="ground" fill="url(#gg)" stroke="#7fd8ef" stroke-width="3"/>
+    <ellipse id="shadow" rx="16" ry="4" fill="#000" opacity=".25"/>
+    <circle id="ball" r="15" fill="url(#bg)"/>
+    <text id="lok" font-size="15" font-weight="600" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">funcionando</text>
+    <text id="lbad" font-size="15" font-weight="600" fill="#ffb3a3" text-anchor="middle" font-family="Inter,sans-serif">ruptura</text>
+    <text id="lrim" font-size="13" fill="#bcd6ec" text-anchor="middle" font-family="Inter,sans-serif">limite da folga</text>
+   </svg>
+   <p class="verdict" id="verd" aria-live="polite"></p>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+ <a href="#resiliencia">Resiliência</a><a href="#auto">Auto-organização</a><a href="#hierarquia">Hierarquia</a><a href="#cd">No centro de distribuição</a><a href="#praticar">Praticar</a>
+</nav>
+
+<section class="band" id="resiliencia">
+ <div class="wrap two">
+  <div>
+   <h2>Estável não é o mesmo que resiliente</h2>
+   <p>Resiliência é a capacidade de um sistema voltar depois de uma perturbação. Ela vem de uma estrutura rica de laços de equilíbrio, que agem de jeitos diferentes, em escalas de tempo diferentes, com redundância entre eles. Existe ainda a meta-resiliência: laços que restauram ou reconstroem os próprios laços, como aprender e se reorganizar.</p>
+   <p>Um sistema pode oscilar o tempo todo e ser muito resiliente, e pode parecer perfeitamente estável enquanto a bacia encolhe sem que ninguém perceba. A resiliência costuma ser invisível até ser testada.</p>
+   <p class="lesson">A busca por produtividade e estabilidade tende a consumir a resiliência, porque a folga parece desperdício enquanto nada dá errado.</p>
+  </div>
+  <div>
+   <h3>Onde a folga mora num centro de distribuição</h3>
+   <div class="cmp" id="slack"></div>
+   <p class="cap">Exemplos para discutir, não medições. Cada item é um laço de equilíbrio a mais que ajuda o sistema a voltar.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band pale" id="auto">
+ <div class="wrap two">
+  <div>
+   <h2>Regras simples criam estruturas complexas</h2>
+   <p>Auto-organização é a capacidade de um sistema tornar a própria estrutura mais complexa: aprender, diversificar, criar formas novas. Meadows insiste que ela nasce de regras simples, aplicadas localmente e repetidas muitas vezes. Ninguém desenha o padrão final.</p>
+   <p>Ao lado, cada linha é uma geração. Cada célula olha só para si e para as duas vizinhas e segue uma tabela de oito casos. A regra 184 é um modelo clássico de tráfego: os carros andam quando a célula da frente está livre, e congestionamentos aparecem e se desfazem sozinhos.</p>
+   <p class="lesson">A auto-organização produz heterogeneidade e imprevisibilidade, e por isso costuma ser reprimida em nome do controle e da padronização.</p>
+  </div>
+  <div>
+   <div class="btns" role="group" aria-label="Regras">
+    <button type="button" data-r="90">Regra 90</button>
+    <button type="button" data-r="30">Regra 30</button>
+    <button type="button" data-r="110">Regra 110</button>
+    <button type="button" data-r="184">Regra 184 (tráfego)</button>
+   </div>
+   <div class="rule" id="rtab" aria-label="Tabela da regra"></div>
+   <canvas id="ca" role="img" aria-label="Padrão gerado pela regra escolhida, uma geração por linha"></canvas>
+   <p class="cap" id="rcap"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="hierarquia">
+ <div class="wrap two">
+  <div>
+   <h2>Hierarquia existe para servir os níveis de baixo</h2>
+   <p>Sistemas complexos se organizam em subsistemas dentro de subsistemas: células em órgãos, lojas em redes. Meadows retoma a parábola de Herbert Simon sobre dois relojoeiros. Tempus monta cada relógio de mil peças de uma vez, e toda interrupção desmancha o trabalho. Hora monta subconjuntos estáveis de dez peças, que viram conjuntos de cem, que viram o relógio. Uma interrupção custa a Hora só o subconjunto em andamento.</p>
+   <p>As hierarquias reduzem a quantidade de informação que cada parte precisa tratar e surgem de baixo para cima. Elas falham de dois jeitos: quando um subsistema persegue a própria meta às custas do todo (subotimização) e quando o topo controla demais e sufoca os níveis de baixo.</p>
+  </div>
+  <div class="sim">
+   <h3>Os dois relojoeiros</h3>
+   <div class="ctrl"><label for="pp">Chance de interrupção a cada peça<output id="opp"></output><input type="range" id="pp" min="1" max="20" step="1" value="10"></label></div>
+   <div class="cmp" id="watch"></div>
+   <div class="figs"><div><b id="ratio" style="color:var(--accent)"></b><span>vezes mais tempo para Tempus</span></div></div>
+   <p class="cap">Conta: tempo médio para encaixar uma sequência de peças sem interrupção, com uma peça por minuto. Escala das barras logarítmica.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band pale" id="cd">
+ <div class="wrap two">
+  <div>
+   <h2>Perdas e caminhões vazios podem ser subotimização</h2>
+   <p>No seu sistema âncora, cada nível da hierarquia tem uma meta legítima. O transporte é cobrado por caminhão cheio e custo por quilômetro. As lojas são cobradas por gôndola abastecida e produto fresco. A armazenagem é cobrada por ocupação da câmara fria. Cada meta, sozinha, faz sentido.</p>
+   <p>O problema aparece quando cada subsistema otimiza a sua. Segurar a carga até encher o caminhão envelhece o perecível; mandar pouco e com frequência esvazia o caminhão. Se ninguém acima cobra o resultado conjunto, os dois problemas se alternam e nunca somem. A saída que o capítulo sugere é olhar para a meta do todo, que aqui seria algo como produto fresco na loja ao menor custo total, somando frete e perda.</p>
+  </div>
+  <figure>
+   <svg viewBox="0 0 520 300" role="img" aria-label="Hierarquia: rede de supermercados no topo, centro de distribuição com transporte e armazenagem, e lojas; metas de transporte e lojas em conflito">
+    <g stroke="currentColor" stroke-width="2" opacity=".5" fill="none"><path d="M200 58 V88 M200 128 V150 M95 150 H260 M95 150 V178 M260 150 V178 M290 39 H425 V178"/></g>
+    <g font-family="Inter,sans-serif" text-anchor="middle" font-weight="600" font-size="15" fill="#fff">
+     <rect x="110" y="20" width="180" height="38" rx="8" fill="var(--deep)"/><text x="200" y="44">Rede de supermercados</text>
+     <rect x="110" y="88" width="180" height="40" rx="8" fill="var(--deep)" opacity=".85"/><text x="200" y="113">Centro de distribuição</text>
+     <rect x="20" y="178" width="150" height="38" rx="8" fill="var(--bal)"/><text x="95" y="202">Transporte</text>
+     <rect x="185" y="178" width="150" height="38" rx="8" fill="var(--bal)"/><text x="260" y="202">Armazenagem</text>
+     <rect x="350" y="178" width="150" height="38" rx="8" fill="var(--accent)"/><text x="425" y="202">Lojas</text>
+    </g>
+    <g font-family="Inter,sans-serif" text-anchor="middle" font-size="13">
+     <text x="95" y="236" fill="var(--accent)" font-weight="600">caminhão cheio</text>
+     <text x="260" y="236" fill="currentColor">câmara bem ocupada</text>
+     <text x="425" y="236" fill="var(--accent)" font-weight="600">produto fresco</text>
+    </g>
+    <path d="M95 246 C 140 290, 380 290, 425 246" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <text x="260" y="294" fill="var(--accent)" font-size="13" font-weight="600" text-anchor="middle" font-family="Inter,sans-serif">metas em conflito no mesmo fluxo</text>
+   </svg>
+   <figcaption>Estrutura simplificada, a confirmar com o que você conhece do centro. As duas metas em vermelho puxam o mesmo fluxo de expedição para lados opostos.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band" id="praticar">
+ <div class="wrap two">
+  <div class="q">
+   <h2>Para fixar</h2>
+   <p><strong>Estável ou resiliente.</strong> Qual a diferença entre resiliência e estabilidade? Dê um exemplo de sistema estável e pouco resiliente.</p>
+   <p><strong>Eficiência que corrói.</strong> Em que situações a busca por eficiência ou produtividade corrói a resiliência?</p>
+   <p><strong>Hierarquia doente.</strong> Quando uma hierarquia deixa de servir aos níveis de baixo, quais sinais aparecem?</p>
+   <h3>Exercício no sistema âncora</h3>
+   <p>Mapeie os níveis hierárquicos do centro de distribuição. Aponte uma fonte de resiliência que ele tem e um ponto onde ela foi sacrificada, e descreva um caso de auto-organização que você observou ali, como um atalho que a equipe criou sem ninguém mandar.</p>
+  </div>
+  <div>
+   <h3>Suas respostas</h3>
+   <p class="cap">O rascunho fica salvo só neste navegador. Use o botão para copiar e colar na conversa.</p>
+   <form id="ex">
+    <label for="q1">Estável ou resiliente<textarea id="q1"></textarea></label>
+    <label for="q2">Eficiência que corrói<textarea id="q2"></textarea></label>
+    <label for="q3">Hierarquia doente<textarea id="q3"></textarea></label>
+    <label for="q4">Exercício: níveis, resiliência, sacrifício e auto-organização no centro<textarea id="q4" rows="6"></textarea></label>
+    <div class="btns"><button type="submit">Copiar respostas</button><span id="copied" class="cap" aria-live="polite"></span></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer class="band foot"><div class="wrap">Material de estudo baseado no capítulo 3 de <em>Pensando em Sistemas</em> (Donella H. Meadows). A paisagem, o autômato e os relojoeiros são ilustrações; os números são ilustrativos.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* paisagem */
+const C=0.3,X2=0.86,H=0.32;
+let w=0.2,bx=C,mode='ok',anim=null;
+const h=x=>{const r=C+w;
+ if(x<C-w)return H+(C-w-x)*1.6;
+ if(x<=r)return H*((x-C)/w)**2;
+ if(x<=X2)return H-(H+0.42)*Math.sin((x-r)/(X2-r)*Math.PI/2);
+ return -0.42+(x-X2)*4};
+const sx=x=>20+x*560,sy=v=>205-v*230;
+function drawLand(){
+ w=+$('rw').value/100;$('orw').textContent=Math.round(w*100)+'%';$('ors').textContent=$('rs').value+'%';
+ let d=`M0 320 L0 ${sy(h(-0.03))}`;for(let i=0;i<=200;i++){const x=-0.03+i*1.06/200;d+=` L${sx(x).toFixed(1)} ${sy(h(x)).toFixed(1)}`}d+=' L600 320 Z';
+ $('ground').setAttribute('d',d);
+ const px=sx(bx),py=sy(h(bx));$('ball').setAttribute('cx',px);$('ball').setAttribute('cy',py-15);$('shadow').setAttribute('cx',px);$('shadow').setAttribute('cy',py);
+ $('lok').setAttribute('x',sx(C));$('lok').setAttribute('y',sy(0)+30);
+ $('lbad').setAttribute('x',sx(X2));$('lbad').setAttribute('y',sy(-0.42)-26);
+ $('lrim').setAttribute('x',sx(C+w));$('lrim').setAttribute('y',sy(H)-22);
+}
+function say(){const s=+$('rs').value/100;
+ $('verd').innerHTML=mode=='bad'?'O choque passou da borda. O sistema caiu em outro estado, a <em>ruptura</em>, e não volta sozinho.':mode=='move'?'Absorvendo o choque…':s>w?'Com essa folga, um choque desse tamanho <em>derruba</em> o sistema.':'Com essa folga, o sistema <em>absorve</em> um choque desse tamanho e volta.'}
+function shock(){
+ if(mode=='bad')return;cancelAnimationFrame(anim);
+ const s=+$('rs').value/100,fall=s>w;mode='move';say();let t0=null;
+ const step=ts=>{t0??=ts;const t=(ts-t0)/1000;
+  if(fall){bx=Math.min(X2,C+s*Math.min(1,t*3)+(t>0.33?(t-0.33)*0.9:0));if(bx>=X2||reduce){bx=X2;mode='bad';drawLand();say();return}}
+  else{bx=C+s*Math.exp(-t*1.3)*Math.cos(t*7);if(t>4||reduce){bx=C;mode='ok';drawLand();say();return}}
+  drawLand();anim=requestAnimationFrame(step)};
+ anim=requestAnimationFrame(step)}
+$('shock').onclick=shock;
+$('fix').onclick=()=>{cancelAnimationFrame(anim);bx=C;mode='ok';drawLand();say()};
+$('rw').oninput=()=>{if(mode=='ok')bx=C;drawLand();say()};$('rs').oninput=()=>{drawLand();say()};
+
+const slack=[['Estoque de segurança','absorve atraso de fornecedor e pico de demanda',70],['Caminhões de reserva','cobrem quebra ou rota extra',45],['Mais de um fornecedor','evita depender de uma só entrega',60],['Câmara fria com sobra','aguenta pico sazonal sem descarte',40],['Equipe treinada em várias funções','redistribui trabalho quando falta gente',55]];
+$('slack').innerHTML=slack.map(s=>`<div class="row" style="grid-template-columns:minmax(0,1fr)"><div><strong>${s[0]}</strong><small>${s[1]}</small></div></div>`).join('');
+
+/* autômato */
+let rule=90;
+const capt={90:'Regra 90: a partir de uma célula, surge um triângulo de Sierpinski, um fractal perfeito.',30:'Regra 30: a partir de uma célula, surge um padrão tão irregular que já foi usado para gerar números aleatórios.',110:'Regra 110: estruturas que se movem e colidem. Essa regra simples é capaz de computação universal.',184:'Regra 184: carros (células escuras) avançam se a frente estiver livre. Partindo de tráfego aleatório, os engarrafamentos surgem e se deslocam para trás, sem ninguém coordenar.'};
+function drawCA(){
+ const cv=$('ca'),W=cv.clientWidth,Hh=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=Hh*dpr;
+ const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);const cs=4,n=Math.floor(W/cs),rows=Math.floor(Hh/cs);
+ let row=Array(n).fill(0);
+ if(rule==184){let s=7;for(let i=0;i<n;i++){s=(s*9301+49297)%233280;row[i]=s/233280<0.45?1:0}}else row[n>>1]=1;
+ ctx.fillStyle=getComputedStyle(document.body).color;
+ for(let r=0;r<rows;r++){for(let i=0;i<n;i++)if(row[i])ctx.fillRect(i*cs,r*cs,cs,cs);
+  row=row.map((_,i)=>(rule>>((row[(i-1+n)%n]<<2)|(row[i]<<1)|row[(i+1)%n]))&1)}
+ $('rcap').textContent=capt[rule];
+ $('rtab').innerHTML=[7,6,5,4,3,2,1,0].map(k=>`<div><i>${[4,2,1].map(b=>`<b class="${k&b?'on':''}"></b>`).join('')}</i><i><b class="${(rule>>k)&1?'on':''}"></b></i></div>`).join('');
+ document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===rule));
+}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rule=+b.dataset.r;drawCA()});
+
+/* relojoeiros */
+function tfmt(parts){const m=parts;if(m<120)return fmt(m)+' min';const hh=m/60;if(hh<48)return fmt(hh,1)+' h';const d=hh/8;if(d<500)return fmt(d)+' dias de trabalho';const y=d/250;return y<1e6?fmt(y)+' anos de trabalho':'mais de um milhão de anos'}
+function drawW(){
+ const p=+$('pp').value/1000;$('opp').textContent=fmt(p*100,1)+'%';
+ const t=((1-p)**-1000-1)/p,hh=111*((1-p)**-10-1)/p,mx=Math.log10(Math.max(t,hh))+0.3;
+ $('watch').innerHTML=[['Tempus','mil peças de uma vez',t,'var(--accent)'],['Hora','subconjuntos de dez',hh,'var(--bal)']].map(r=>`<div class="row"><div><strong>${r[0]}</strong><small>${r[1]}</small></div><div><div class="tr"><div class="f" style="width:${Math.max(3,Math.log10(r[2])/mx*100)}%;background:${r[3]}"></div></div><small>${tfmt(r[2])} por relógio</small></div></div>`).join('');
+ $('ratio').textContent=fmt(t/hh,t/hh<10?1:0);
+}
+$('pp').oninput=drawW;
+
+const ro=new ResizeObserver(drawCA);ro.observe($('ca'));
+
+const ids=['q1','q2','q3','q4'],KEY='meadows-cap3-respostas';
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(sv[i])$(i).value=sv[i]})}catch(e){}
+$('ex').oninput=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}};
+$('ex').onsubmit=async ev=>{ev.preventDefault();
+ const txt=ids.map(i=>$(i).closest('label').firstChild.textContent.trim()+': '+($(i).value.trim()||'(em branco)')).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copiado. Cole na conversa.'}catch(e){$('copied').textContent='Não consegui copiar automaticamente; copie o texto dos campos à mão.'}};
+
+drawLand();say();drawCA();drawW();
+}
+</script>
+</body>
+</html>
