@@ -21,7 +21,11 @@ Primeiro esboço com o vocabulário dos capítulos 1 a 3:
 
 ## O problema persistente
 
-_A definir com Marcos._
+Picos de latência e escalonamento que oscila (Marcos, 17/12/2026).
+
+Hipótese inicial a testar: os dois são o mesmo problema, com a estrutura da concessionária do capítulo 2. O estoque que importa é o trabalho em espera (requisições na fila ou em voo), e o HPA é um laço de equilíbrio que tenta manter a capacidade (pods prontos) em linha com ele. Há três atrasos no caminho: percepção (coleta e janela das métricas), resposta (ciclo do HPA e janelas de estabilização) e entrega (subida do pod, readiness e, se faltar nó, provisionamento). Enquanto a capacidade não chega, a fila cresce e a latência dispara; quando chega, o pico já passou, sobra capacidade, o HPA reduz, e o próximo pico encontra o cluster curto de novo.
+
+Pela lição do capítulo 2, deixar o HPA mais agressivo (reagir mais rápido) tende a aumentar a oscilação. Os pontos mais promissores são encurtar o atraso de entrega (pods que sobem rápido, capacidade de reserva aquecida) e antecipar a demanda conhecida, como o ajuste sazonal que a equipe já faz.
 
 ## Eventos recentes
 
