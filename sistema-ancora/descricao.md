@@ -31,7 +31,15 @@ Pela lição do capítulo 2, deixar o HPA mais agressivo (reagir mais rápido) t
 
 ## Padrão ao longo do tempo
 
+Gráfico de um dia enviado por Marcos em 17/12/2026: ![Tráfego, réplicas e latência](diagramas/trafego-replicas-latencia.png)
+
+O tráfego tem cinco picos regulares (por volta de 03h, 08h, 13h, 18h e 22h), indo de cerca de 18 mil para 60 mil requisições por segundo em menos de uma hora. A latência p95 sobe de cerca de 30 ms para perto de 370 ms exatamente no pico. As réplicas ficam em 1.000 durante toda a subida do tráfego e só saltam para cerca de 2.800 depois do pico, quando a latência já voltou ao normal. Depois descem em degraus (cerca de 1.900 e então 1.000) ao longo de umas duas horas, e o pico seguinte encontra o cluster de novo em 1.000.
+
 ## Estrutura suspeita
+
+O padrão confirma a hipótese do laço de equilíbrio com atraso, com uma nuance: o atraso total do HPA é do mesmo tamanho da duração do pico. A capacidade chega fora de fase. Ela não ajuda na latência, que já caiu sozinha com o tráfego, e fica ociosa no vale (custo). Não é a correção exagerada da concessionária, e sim um laço lento demais para acompanhar uma perturbação rápida.
+
+Como os picos são regulares e previsíveis, os pontos de alavancagem mais prováveis são: antecipar a demanda (escalonamento agendado minutos antes de cada pico, a mesma lógica do ajuste de Natal); reduzir o atraso de percepção, escalando por um indicador que se move antes (taxa de requisições ou fila) em vez de uma média atrasada; e reduzir o atraso de entrega (pods que sobem rápido, capacidade aquecida).
 
 ## Histórico
 
