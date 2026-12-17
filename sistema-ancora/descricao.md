@@ -41,6 +41,8 @@ O padrão confirma a hipótese do laço de equilíbrio com atraso, com uma nuanc
 
 Como os picos são regulares e previsíveis, os pontos de alavancagem mais prováveis são: antecipar a demanda (escalonamento agendado minutos antes de cada pico, a mesma lógica do ajuste de Natal); reduzir o atraso de percepção, escalando por um indicador que se move antes (taxa de requisições ou fila) em vez de uma média atrasada; e reduzir o atraso de entrega (pods que sobem rápido, capacidade aquecida).
 
+Dado confirmado por Marcos (17/12/2026): o HPA escala pela latência. Isso explica o atraso de percepção. A latência é um sintoma tardio e não linear: fica quase plana enquanto há folga e só dispara perto da saturação, então o sinal chega quando o cluster já está sobrecarregado. A janela do p95 soma mais atraso. E quando os pods novos sobem, a latência já caiu com o tráfego, o que libera a redução. O laço está medindo a consequência, não a causa. A alternativa é escalar por uma medida da causa, como requisições por segundo por pod, e deixar a latência como proteção.
+
 ## Histórico
 
 Em 16/12/2026 o âncora escolhido foi um centro de distribuição de uma rede de supermercados, com os problemas de perdas de perecíveis e caminhões vazios (hipótese: subotimização entre a meta do transporte, caminhão cheio, e a das lojas, produto fresco). Em 17/12 Marcos preferiu trocar para o Kubernetes. O centro de distribuição segue útil como exemplo nas aulas 2 e 3.
